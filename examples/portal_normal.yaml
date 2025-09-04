@@ -1,0 +1,119 @@
+meta:
+  project: "SauceDemo 正常系"
+  base_url: "https://www.saucedemo.com"
+  locale: "ja-JP"
+
+screens:
+  - id: login
+    name: "ログイン"
+    url: "/"
+    elements:
+      - id: username
+        type: input
+        selector: "#user-name"
+      - id: password
+        type: input
+        selector: "#password"
+      - id: login_button
+        type: button
+        selector: "#login-button"
+    flows:
+      - id: login_success
+        priority: "High"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: fill
+            by: css
+            selector: "#user-name"
+            value: "standard_user"     # 環境変数ではなく直書き
+          - action: fill
+            by: css
+            selector: "#password"
+            value: "secret_sauce"
+          - action: click
+            by: css
+            selector: "#login-button"
+          - action: assert_url
+            value: "inventory.html"
+          - action: screenshot
+            name: "after_login"
+
+  - id: inventory
+    name: "商品一覧"
+    url: "inventory.html"
+    elements:
+      - id: add_to_cart_backpack
+        type: button
+        selector: "#add-to-cart-sauce-labs-backpack"
+      - id: cart_icon
+        type: link
+        selector: ".shopping_cart_link"
+    flows:
+      - id: add_to_cart
+        priority: "High"
+        steps:
+          - action: click
+            by: css
+            selector: "#add-to-cart-sauce-labs-backpack"
+          - action: click
+            by: css
+            selector: ".shopping_cart_link"
+          - action: assert_url
+            value: "cart.html"
+          - action: screenshot
+            name: "cart"
+
+  - id: checkout
+    name: "購入フロー"
+    url: "cart.html"
+    elements:
+      - id: checkout_button
+        type: button
+        selector: "#checkout"
+      - id: first_name
+        type: input
+        selector: "#first-name"
+      - id: last_name
+        type: input
+        selector: "#last-name"
+      - id: postal_code
+        type: input
+        selector: "#postal-code"
+      - id: continue_button
+        type: button
+        selector: "#continue"
+      - id: finish_button
+        type: button
+        selector: "#finish"
+    flows:
+      - id: checkout_success
+        priority: "High"
+        steps:
+          - action: click
+            by: css
+            selector: "#checkout"
+          - action: fill
+            by: css
+            selector: "#first-name"
+            value: "Taro"
+          - action: fill
+            by: css
+            selector: "#last-name"
+            value: "Yamada"
+          - action: fill
+            by: css
+            selector: "#postal-code"
+            value: "100-0001"
+          - action: click
+            by: css
+            selector: "#continue"
+          - action: assert_url
+            value: "checkout-step-two.html"
+          - action: click
+            by: css
+            selector: "#finish"
+          - action: assert_url
+            value: "checkout-complete.html"
+          - action: screenshot
+            name: "order_complete"

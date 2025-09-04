@@ -1,0 +1,34 @@
+meta:
+  project: "Internal"
+  base_url: "http://10.9.4.190"
+  locale: "ja-JP"
+
+screens:
+  - id: login
+    name: "ログイン"
+    url: "/login"
+    elements: []
+    flows:
+      - id: login_success
+        priority: "High"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: assert_visible
+            by: css
+            selector: "#username"
+          - action: type
+            by: css
+            selector: "#username"
+            value: "${env.LOGIN_USER}"
+          - action: type
+            by: css
+            selector: "#password"
+            value: "${env.LOGIN_PASS}"
+          - action: click
+            by: css
+            selector: "button[type='submit']"
+          - action: assert_url
+            value: "/"        # わかれば /dashboard などに変更
+          - action: screenshot
+            name: after_login

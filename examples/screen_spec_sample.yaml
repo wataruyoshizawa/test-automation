@@ -1,0 +1,67 @@
+meta:
+  project: "Sample"
+  base_url: "https://www.saucedemo.com"
+  locale: "ja-JP"
+
+screens:
+  - id: login
+    name: "ログイン→購入完了"
+    url: "/"
+    elements: []
+    flows:
+      - id: purchase_flow
+        priority: "High"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: type
+            by: css
+            selector: "#user-name"
+            value: "${env.SAUCE_USER}"
+          - action: type
+            by: css
+            selector: "#password"
+            value: "${env.SAUCE_PASS}"
+          - action: click
+            by: css
+            selector: "#login-button"
+          - action: assert_url
+            value: "inventory.html"
+          - action: click
+            by: css
+            selector: "#add-to-cart-sauce-labs-backpack"
+          - action: click
+            by: css
+            selector: "#add-to-cart-sauce-labs-bike-light"
+          - action: click
+            by: css
+            selector: ".shopping_cart_link"
+          - action: assert_url
+            value: "cart.html"
+          - action: click
+            by: css
+            selector: "#checkout"
+          - action: type
+            by: css
+            selector: "#first-name"
+            value: "Taro"
+          - action: type
+            by: css
+            selector: "#last-name"
+            value: "Yamada"
+          - action: type
+            by: css
+            selector: "#postal-code"
+            value: "100-0001"
+          - action: click
+            by: css
+            selector: "#continue"
+          - action: assert_url
+            value: "checkout-step-two.html"
+          - action: click
+            by: css
+            selector: "#finish"
+          - action: assert_url
+            value: "checkout-complete.html"
+          - action: screenshot
+            name: order_complete

@@ -1,0 +1,33 @@
+meta:
+  id: keycloak_login
+  description: "Keycloakログインテスト"
+  author: "Yoshizawa"
+  base_url: "http://10.9.4.235:8080"
+
+screens:
+  - id: login
+    name: "Keycloakログイン画面"
+    url: ""
+    elements:
+      username: "#username"
+      password: "#password"
+      login_button: "button[type='submit']"   # ← 修正！
+    flows:
+      - id: login_success
+        steps:
+          - action: goto
+            target: "http://10.9.4.248/management/admin/Login/survey"
+
+          - action: fill
+            selector: "#username"
+            value: "admin"
+
+          - action: fill
+            selector: "#password"
+            value: "admin"
+
+          - action: click
+            selector: "button[type='submit']"  # ← 修正！
+          
+          - action: assert_url
+            value: "management/admin"   # TOPページを確認

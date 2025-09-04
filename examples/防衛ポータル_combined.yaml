@@ -1,0 +1,80 @@
+meta:
+  project: "防衛ポータル"
+  base_url: "http://10.9.4.190"
+  locale: "ja-JP"
+
+screens:
+  # BP001-ログイン画面
+  - id: login
+    name: "ログイン"
+    url: "/login"
+    elements: []
+    flows:
+      - id: login_success
+        priority: "High"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: assert_visible
+            by: css
+            selector: "#username"             # TODO: 実DOMの id/name/data-test に合わせて
+          - action: type
+            by: css
+            selector: "#username"
+            value: "${env.LOGIN_USER}"        # 例: set LOGIN_USER=admin2
+          - action: type
+            by: css
+            selector: "#password"
+            value: "${env.LOGIN_PASS}"        # 例: set LOGIN_PASS=admin2
+          - action: click
+            by: css
+            selector: "button[type='submit']" # TODO: data-testやidがあればそれに
+          - action: assert_url
+            value: "/"                        # TODO: ログイン後の相対URL（例: /dashboard）
+          - action: screenshot
+            name: after_login
+
+  # BP002-TOP画面（ログイン後の分岐例）
+  - id: top
+    name: "TOP"
+    url: "/"
+    elements: []
+    flows:
+      - id: go_menu_a
+        priority: "Medium"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: click
+            by: css
+            selector: "[data-test='menu-a']"  # TODO: TOPのメニューA
+          - action: assert_url
+            value: "/menu/a"                  # TODO: 遷移先
+          - action: screenshot
+            name: goto_menu_a
+
+      - id: go_menu_b
+        priority: "Medium"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: click
+            by: css
+            selector: "[data-test='menu-b']"  # TODO
+          - action: assert_url
+            value: "/menu/b"                  # TODO
+          - action: screenshot
+            name: goto_menu_b
+
+      - id: logout
+        priority: "Low"
+        steps:
+          - action: goto
+            target: screen.url
+          - action: click
+            by: css
+            selector: "#logout"               # TODO: 実際のログアウトボタン
+          - action: assert_url
+            value: "/login"
+          - action: screenshot
+            name: after_logout
